@@ -1,1 +1,556 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102746">
+
+<title>Our Students | Class 10 B</title>
+
+<style>
+
+/* BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #102746;
+    --blue: #dceaf5;
+    --gold: #e4ad36;
+    --gold-bg: #fff4df;
+    --text: #172337;
+    --muted: #66758a;
+    --border: #d6e0e9;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef5fa;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* TOP BACKGROUND */
+
+.top-bg {
+    height: 165px;
+    background: linear-gradient(120deg, #07182f, #173b65);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1450px;
+    margin: 45px auto;
+}
+
+/* PAGE HEADING */
+
+.heading-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 25px 30px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(22, 48, 77, 0.06);
+    margin-bottom: 24px;
+}
+
+.heading-small {
+    color: #315477;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.heading-box h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #111e32;
+}
+
+.count-badge {
+    background: #f3f8fc;
+    border: 1px solid #d9e5ef;
+    border-radius: 30px;
+    padding: 12px 19px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.count-badge strong {
+    font-size: 19px;
+    color: #102746;
+}
+
+.count-badge span {
+    color: #637286;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SEARCH */
+
+.search-area {
+    display: flex;
+    justify-content: flex-end;
+    margin: 22px 0;
+}
+
+.search-area input {
+    width: 320px;
+    max-width: 100%;
+    padding: 13px 17px;
+    border: 1px solid #d3e0ec;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+.search-area input:focus {
+    border-color: #5483ad;
+    box-shadow: 0 0 0 3px #5483ad18;
+}
+
+/* STUDENT GRID */
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* STUDENT CARD */
+
+.student-card {
+    min-height: 84px;
+    padding: 15px 17px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: .22s ease;
+}
+
+.student-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 17px;
+    bottom: 17px;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: var(--gold);
+}
+
+.student-card:hover {
+    transform: translateY(-3px);
+    border-color: #a9c3da;
+    box-shadow: 0 7px 20px rgba(16, 39, 70, .07);
+}
+
+/* NUMBER BADGE */
+
+.student-number {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-bg);
+    color: #795619;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* STUDENT NAME */
+
+.student-info {
+    min-width: 0;
+}
+
+.student-info h3 {
+    font-size: 14px;
+    font-weight: 750;
+    color: #172337;
+    overflow-wrap: anywhere;
+}
+
+.student-info p {
+    font-size: 10px;
+    color: #8995a4;
+    margin-top: 3px;
+    letter-spacing: .5px;
+}
+
+/* NO RESULTS */
+
+.no-results {
+    display: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.no-results h2 {
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #75869a;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1000px) {
+    .students-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .container {
+        width: 93%;
+        margin-top: 25px;
+    }
+
+    .heading-box {
+        padding: 21px 18px;
+        min-height: 105px;
+    }
+
+    .heading-box h1 {
+        font-size: 25px;
+    }
+
+    .count-badge {
+        padding: 9px 12px;
+        gap: 5px;
+    }
+
+    .count-badge strong {
+        font-size: 16px;
+    }
+
+    .count-badge span {
+        font-size: 11px;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .student-card {
+        padding: 13px 10px;
+        gap: 9px;
+        min-height: 75px;
+    }
+
+    .student-number {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 10px;
+    }
+
+    .student-info h3 {
+        font-size: 12px;
+    }
+
+    .search-area input {
+        width: 100%;
+    }
+}
+
+@media(max-width: 360px) {
+    .students-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bg"></div>
+
+<main class="container">
+
+    <!-- PAGE HEADING -->
+
+    <section class="heading-box">
+
+        <div>
+            <div class="heading-small">Our Class</div>
+            <h1>Our students</h1>
+        </div>
+
+        <div class="count-badge">
+            <strong id="totalCount">41</strong>
+            <span>students</span>
+        </div>
+
+    </section>
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-area">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="⌕  Search students..."
+            autocomplete="off"
+            aria-label="Search students"
+        >
+
+    </div>
+
+    <!-- STUDENT CARDS -->
+
+    <section class="students-grid" id="studentGrid"></section>
+
+    <!-- EMPTY SEARCH MESSAGE -->
+
+    <section class="no-results" id="noResults">
+
+        <h2>No students found</h2>
+        <p>Try searching with a different name.</p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>CLASS 10 B · 2026–27</p>
+
+    <p style="margin-top:5px;">
+        Made with care by Amay Kumar Bhatt
+    </p>
+
+</footer>
+
+<script>
+
+// =================================
+// STUDENT DATABASE
+// =================================
+
+const students = [
+
+    "Amay",
+    "Aditya Shaw",
+    "Shivansh",
+    "Pratyush Shukla",
+    "Neeraj",
+    "Naitik",
+    "Durvesh",
+    "Akshat",
+    "Divyesh",
+    "Pratyush Tiwari",
+    "Ishant",
+    "Khyati",
+    "Shivanee",
+    "Utkarsh",
+    "Vaishnavi",
+    "Krtika",
+    "Pawan",
+    "Navya Vishwakarma",
+    "Avani",
+    "Ritu",
+    "Garima",
+    "Aaradhya",
+    "Abhinandan",
+    "Aditya Singh",
+    "Soumya",
+    "Aaban",
+    "Soneri",
+    "Navya Sharma",
+    "Aakriti",
+    "Divyanshu",
+    "Bhavish",
+    "Ritika",
+    "Runit",
+    "Jay",
+    "Devansh",
+    "Mehul",
+    "Ritika",
+    "Nimrit",
+    "Mohini",
+    "Aarav",
+    "Pawan"
+
+];
+
+// =================================
+// SELECT HTML ELEMENTS
+// =================================
+
+const grid = document.getElementById("studentGrid");
+
+const searchInput = document.getElementById("searchInput");
+
+const totalCount = document.getElementById("totalCount");
+
+const noResults = document.getElementById("noResults");
+
+
+// =================================
+// TOTAL STUDENT COUNTER
+// =================================
+
+totalCount.textContent = students.length;
+
+
+// =================================
+// DISPLAY STUDENTS
+// =================================
+
+function displayStudents(list) {
+
+    grid.innerHTML = "";
+
+    list.forEach((student) => {
+
+        const card = document.createElement("article");
+
+        card.className = "student-card";
+
+
+        // NUMBER BADGE
+
+        const number = document.createElement("div");
+
+        number.className = "student-number";
+
+        number.textContent = String(student.index + 1).padStart(2, "0");
+
+
+        // STUDENT INFORMATION
+
+        const info = document.createElement("div");
+
+        info.className = "student-info";
+
+
+        // NAME
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = student.name;
+
+
+        // CLASS LABEL
+
+        const label = document.createElement("p");
+
+        label.textContent = "CLASS 10 B";
+
+
+        // ADD ELEMENTS
+
+        info.append(heading, label);
+
+        card.append(number, info);
+
+        grid.appendChild(card);
+
+    });
+
+
+    // NO RESULTS MESSAGE
+
+    noResults.style.display =
+        list.length === 0 ? "block" : "none";
+
+}
+
+
+// =================================
+// SEARCH FUNCTION
+// =================================
+
+searchInput.addEventListener("input", () => {
+
+    const query = searchInput.value
+        .toLowerCase()
+        .trim();
+
+    const filtered = students
+
+        .map((name, index) => ({
+            name: name,
+            index: index
+        }))
+
+        .filter(student =>
+            student.name.toLowerCase().includes(query)
+        );
+
+    displayStudents(filtered);
+
+});
+
+
+// =================================
+// INITIAL PAGE LOAD
+// =================================
+
+displayStudents(
+
+    students.map((name, index) => ({
+        name: name,
+        index: index
+    }))
+
+);
+
+</script>
+
+</body>
+</html>
+
